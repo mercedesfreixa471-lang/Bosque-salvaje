@@ -13,6 +13,7 @@ jobs:
         with:
           gradle-version: '8.7'
       - run: unzip -o '*.zip'
+      - run: echo "dependencies { implementation 'androidx.fragment:fragment:1.8.6' }" >> Bosque_Salvaje_Gradle/app/build.gradle
       - run: gradle assembleDebug --stacktrace
         working-directory: Bosque_Salvaje_Gradle
       - uses: actions/upload-artifact@v4
