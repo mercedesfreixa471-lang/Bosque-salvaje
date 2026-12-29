@@ -12,7 +12,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: unzip -o '*.zip'
+      -       - run: unzip -o "$(ls *.zip | sort -V | tail -1)"
       - run: sudo apt-get update && sudo apt-get install -y blender python3-numpy
       - run: blender -b --python-exit-code 1 --python Bosque_Salvaje_Gradle/modelos.py
       - run: echo "dependencies { implementation 'androidx.fragment:fragment:1.8.6' }" >> Bosque_Salvaje_Gradle/app/build.gradle
